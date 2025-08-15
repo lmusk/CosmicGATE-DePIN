@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package proto;
+option go_package = "./grpcModels";
+option csharp_namespace = "./grpcModels";
+
+// -------------- DirectorService (Director is the main server) --------------
+// The Node (client) calls these methods on the Director.
+service DirectorService {
+  // for streaming messages
+  rpc NodeStream(stream NodeMessage) returns (stream DirectorMessage);
+}
+
+service EnrollService {
+  // Returns the current daily salt and puzzle difficulty
+  rpc GetSalt(GetSaltRequest) returns (GetSaltResponse);
+
+  // Submit the puzzle solution (nonce) + CSR; if correct, returns a dummy certificate
+  rpc Enroll(EnrollRequest) returns (EnrollResponse);
+
+  // Register the Node with the Director; returns a JWT for authentication
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+}
+
+
+// -------------- NodeService (Node is the server) --------------
+// The Director (client) calls these methods on the Node.
+service NodeService {
+  // Director instructs the Node to generate images (via ComfyUI or whatever).
+  rpc Generate (GenerateRequest) returns (GenerateResponse);
+
+  // Director queries the Node for job status/progress.
+  rpc StatusJob (StatusJobRequest) returns (StatusJobResponse);
+
+  // Director cancels a running job on the Node.
+  rpc CancelJob (CancelJobRequest) returns (CancelJobResponse);
+}
+
+// -------------------- Messages --------------------
+
+// Registration
+message RegisterRequest {
+  string did_token = 1;
+  string address = 2;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string jwt = 2;
+  string public_address = 3;
+}
+
+// PushJob
+message PushJobRequest {
+  string job_id = 1;
+  string workflow_json = 2;
+}
+
+message PushJobResponse {
+  bool accepted = 1;
+  string message = 2;
+}
+
+// Generate
+message GenerateRequest {
+  string job_id = 1;
+  string workflow_json = 2;
+}
+
+message GenerateResponse {
+  bool started = 1;
+  string message = 2;
+}
+
+// Status
+message StatusJobRequest {
+  string job_id = 1;
+}
+
+message StatusJobResponse {
+  string status = 1;         // e.g. "running", "done", "canceled"
+  float progress = 2;        // 0.0 to 1.0
+  string error_message = 3;
+}
+
+// Cancel
+message CancelJobRequest {
+  string job_id = 1;
+}
+
+message CancelJobResponse {
+  bool canceled = 1;
+  string message = 2;
+}
+
+message GetSaltRequest {}
+
+// Director responds with salt + difficulty
+message GetSaltResponse {
+  bytes salt = 1;        // e.g., 16-byte random daily salt
+  uint32 difficulty = 2; // e.g., number of trailing zero bits required
+}
+
+// Enroll request has the salt, the solved nonce, and a CSR
+message EnrollRequest {
+  bytes  salt = 1;    // The same salt from GetSalt
+  uint64 nonce = 2;   // The puzzle solution
+  bytes  csr = 3;     // Simplified CSR (could be real PEM or DER)
+  string wallet_address = 4; // The wallet address
+  string model_name = 5; // The model name
+}
+
+// On success, we return a dummy certificate
+message EnrollResponse {
+  bytes certificate = 1; // The signed certificate
+  string node_name = 2;  // The node's name
+  bytes ca_cert = 3; // The CA certificate
+}
+
+
+// -------------------- gRPC Streaming --------------------
+
+// The Node -> Director messages
+message NodeMessage {
+  string node_id = 1;
+  int32 status = 2;       // e.g. "idle", "running job=xxx", etc.
+  bytes result = 3;       // if a job is complete, or any other data
+  bool   heartbeat = 4;     // to keep connection alive
+  string job_id = 5;        // if status="running job=xxx"
+  int32 total_pictures = 6;     // for collecting purposes
+  int32 picture_index = 7;    // for collecting progress
+  string error_message = 8; // if status="error"
+}
+
+// The Director -> Node messages
+message DirectorMessage {
+  string command = 1;       // e.g. "generate", "no_jobs", "ping"
+  string job_id = 2;        // if command="generate"
+  bytes prompt_json = 3; // if command="generate"
+  string message = 4;       // general note
+}

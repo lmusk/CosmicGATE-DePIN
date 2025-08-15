@@ -1,0 +1,299 @@
+# This project was generated with 0.3.22 using template: https://github.com/beeware/briefcase-template@v0.3.22
+[tool.briefcase]
+project_name = "CosmicGate CommunityNet"
+bundle = "io.cosmicgate.communitynet"
+version = "0.2.3"
+url = "https://cosmicgate.ai"
+license.file = "LICENSE"
+author = "CosmicGate"
+author_email = "m1chlcz18@me.com"
+
+[tool.briefcase.app.cosmicgateai]
+formal_name = "CosmicGate CommunityNet"
+description = "Cosmic Gate CommunityNet - You DePin future"
+icon = "icon"
+long_description = """Inference client for CommunityNet DePIN"""
+sources = [
+    "src/cosmicgateai",
+    "src/cosmicgateai/client",
+    "src/cosmicgateai/config_utils",
+    "src/cosmicgateai/enroll",
+    "src/cosmicgateai/grpc_gen",
+    "src/cosmicgateai/helpers",
+    "src/cosmicgateai/widgets",
+    "src/cosmicgateai/magic_link",
+    "src/cosmicgateai/sol_client",
+    "src/cosmicgateai/models_repo",
+    "src/cosmicgateai/resources",
+]
+data_files = [
+    "src/cosmicgateai/.env",
+]
+test_sources = [
+    "tests",
+]
+
+requires = [
+    "accelerate==1.7.0",
+    "altgraph==0.17.4",
+    "anchorpy-fork",
+    "anyio==4.9.0",
+    "arrow==1.3.0",
+    "binaryornot==0.4.4",
+    "briefcase==0.3.22",
+    "build==1.2.2.post1",
+    "certifi==2025.1.31",
+    "chardet==5.2.0",
+    "charset-normalizer==3.4.1",
+    "click==8.1.8",
+    "cookiecutter==2.6.0",
+    "construct-typing==0.5.6",
+    "construct @ git+https://github.com/construct/construct.git@v2.10.68",
+    "compel==2.0.3",
+    "py-cpuinfo==9.0.0",
+    "diffusers==0.33.1",
+    "dotenv==0.9.9",
+    "ds-store==1.3.1",
+    "exceptiongroup==1.2.2",
+    "fastapi==0.115.12",
+    "filelock==3.18.0",
+    "fonttools==4.57.0",
+    "fsspec==2025.3.2",
+    "gguf==0.17.0",
+    "gitdb==4.0.12",
+    "GitPython==3.1.44",
+    "grpcio==1.73.0rc1",
+    "grpcio-tools==1.73.0rc1",
+    "h11==0.14.0",
+    "httpcore==1.0.8",
+    "httpx==0.28.1",
+    "huggingface-hub==0.33.1",
+    "keyring==25.6.0",
+    "idna==3.10",
+    "importlib_metadata==8.6.1",
+    "iniconfig==2.1.0",
+    "Jinja2==3.1.6",
+    "mac-alias==2.2.2",
+    "macholib==1.16.3",
+    "markdown-it-py==3.0.0",
+    "MarkupSafe==3.0.2",
+    "mdurl==0.1.2",
+    "modulegraph==0.19.6",
+    "mpmath==1.3.0",
+    "networkx==3.2.1",
+    "numpy==1.26.4",
+    "packaging==24.2",
+    "pillow==11.2.1",
+    "peft==0.15.2",
+    "platformdirs==4.3.7",
+    "pluggy==1.5.0",
+    "protobuf==6.31.1",
+    "psutil==6.1.1",
+    "Pygments==2.19.2",
+    "pyproject_hooks==1.2.0",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.1.0",
+    "python-slugify==8.0.4",
+    "PyYAML==6.0.2",
+    "regex==2024.11.6",
+    "requests==2.32.3",
+    "rich==13.9.4",
+    "rubicon-objc==0.5.0",
+    "safetensors==0.5.3",
+    "sentencepiece==0.2.0",
+    "six==1.17.0",
+    "smmap==5.0.2",
+    "solana",
+    "solders",
+    "sniffio==1.3.1",
+    "starlette==0.46.2",
+    "std-nslog==1.0.3",
+    "sympy==1.13.3",
+    "text-unidecode==1.3",
+    "tokenizers==0.21.1",
+    "tomli==2.2.1",
+    "tomli_w==1.2.0",
+    "torch==2.7.0",
+    "tqdm==4.67.1",
+    "transformers==4.51.3",
+    "travertino==0.5.1",
+    "types-python-dateutil==2.9.0.20241206",
+    "typing_extensions==4.13.2",
+    "uvicorn==0.34.2",
+    "urllib3==2.5.0",
+    "zipp==3.21.0",
+]
+test_requires = [
+    "pytest",
+]
+
+[tool.briefcase.app.cosmicgateai.macOS]
+universal_build = false
+requires = [
+    "toga-cocoa~=0.5.1",
+    "std-nslog~=1.0.3",
+    "dmgbuild==1.6.5",
+]
+
+# — Info.plist keys —
+[tool.briefcase.app.cosmicgateai.macOS.info]
+NSLocalNetworkUsageDescription = "This app needs to connect to a local development server for Magic Link authentication."
+
+# ATS settings go in a subtable named NSAppTransportSecurity
+[tool.briefcase.app.cosmicgateai.macOS.info.NSAppTransportSecurity]
+NSAllowsLocalNetworking = true
+NSAllowsArbitraryLoadsInWebContent = true
+
+# — Entitlements.plist keys —
+[tool.briefcase.app.cosmicgateai.macOS.entitlement]
+"com.apple.security.network.client" = true
+
+[tool.briefcase.app.cosmicgateai.linux]
+requires = [
+    "toga-gtk~=0.5.1",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.system.debian]
+system_requires = [
+    # Needed to compile pycairo wheel
+    "libcairo2-dev",
+    # Needed to compile PyGObject wheel
+    "libgirepository1.0-dev",
+]
+
+system_runtime_requires = [
+    # Needed to provide GTK and its GI bindings
+    "gir1.2-gtk-3.0",
+    "libgirepository-1.0-1",
+    # Dependencies that GTK looks for at runtime
+    "libcanberra-gtk3-module",
+    # Needed to provide WebKit2 at runtime
+    # Note: Debian 11 and Ubuntu 20.04 require gir1.2-webkit2-4.0 instead
+    # "gir1.2-webkit2-4.1",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.system.rhel]
+system_requires = [
+    # Needed to compile pycairo wheel
+    "cairo-gobject-devel",
+    # Needed to compile PyGObject wheel
+    "gobject-introspection-devel",
+]
+
+system_runtime_requires = [
+    # Needed to support Python bindings to GTK
+    "gobject-introspection",
+    # Needed to provide GTK
+    "gtk3",
+    # Dependencies that GTK looks for at runtime
+    "libcanberra-gtk3",
+    # Needed to provide WebKit2 at runtime
+    # "webkit2gtk3",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.system.suse]
+system_requires = [
+    # Needed to compile pycairo wheel
+    "cairo-devel",
+    # Needed to compile PyGObject wheel
+    "gobject-introspection-devel",
+]
+
+system_runtime_requires = [
+    # Needed to provide GTK
+    "gtk3",
+    # Needed to support Python bindings to GTK
+    "gobject-introspection", "typelib(Gtk) = 3.0",
+    # Dependencies that GTK looks for at runtime
+    "libcanberra-gtk3-module",
+    # Needed to provide WebKit2 at runtime
+    # "libwebkit2gtk3", "typelib(WebKit2)",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.system.arch]
+system_requires = [
+    # Needed to compile pycairo wheel
+    "cairo",
+    # Needed to compile PyGObject wheel
+    "gobject-introspection",
+    # Runtime dependencies that need to exist so that the
+    # Arch package passes final validation.
+    # Needed to provide GTK
+    "gtk3",
+    # Dependencies that GTK looks for at runtime
+    "libcanberra",
+    # Needed to provide WebKit2
+    # "webkit2gtk",
+]
+
+system_runtime_requires = [
+    # Needed to provide GTK
+    "gtk3",
+    # Needed to provide PyGObject bindings
+    "gobject-introspection-runtime",
+    # Dependencies that GTK looks for at runtime
+    "libcanberra",
+    # Needed to provide WebKit2 at runtime
+    # "webkit2gtk",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.appimage]
+manylinux = "manylinux_2_28"
+
+system_requires = [
+    # Needed to compile pycairo wheel
+    "cairo-gobject-devel",
+    # Needed to compile PyGObject wheel
+    "gobject-introspection-devel",
+    # Needed to provide GTK
+    "gtk3-devel",
+    # Dependencies that GTK looks for at runtime, that need to be
+    # in the build environment to be picked up by linuxdeploy
+    "libcanberra-gtk3",
+    "PackageKit-gtk3-module",
+    "gvfs-client",
+]
+
+linuxdeploy_plugins = [
+    "DEPLOY_GTK_VERSION=3 gtk",
+]
+
+[tool.briefcase.app.cosmicgateai.linux.flatpak]
+flatpak_runtime = "org.gnome.Platform"
+flatpak_runtime_version = "47"
+flatpak_sdk = "org.gnome.Sdk"
+
+[tool.briefcase.app.cosmicgateai.windows]
+requires = [
+    "toga-winforms~=0.5.1",
+    "hf-xet==1.1.2"
+]
+
+# Mobile deployments
+[tool.briefcase.app.cosmicgateai.iOS]
+requires = [
+    "toga-iOS~=0.5.1",
+    "std-nslog~=1.0.3",
+]
+
+[tool.briefcase.app.cosmicgateai.android]
+requires = [
+    "toga-android~=0.5.1",
+]
+
+base_theme = "Theme.MaterialComponents.Light.DarkActionBar"
+
+build_gradle_dependencies = [
+    "com.google.android.material:material:1.12.0",
+    # Needed for DetailedList
+    # "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
+    # Needed for MapView
+    # "org.osmdroid:osmdroid-android:6.1.20",
+]
+
+# Web deployments
+[tool.briefcase.app.cosmicgateai.web]
+requires = [
+    "toga-web~=0.5.1",
+]
+style_framework = "Shoelace v2.3"

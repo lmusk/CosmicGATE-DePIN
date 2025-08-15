@@ -1,0 +1,8 @@
+*.env
+rebuild.sh
+cross-compile.sh
+upload.sh
+compileLinuxArm.sh
+models
+.idea
+.golangci.yml

@@ -1,0 +1,28 @@
+services:
+  cosmic-gate-depin:
+    container_name: cosmic-gate-depin-sdxl
+    build:
+        context: .
+        dockerfile: fluxSchnell.dockerfile
+    deploy:
+      resources:
+        reservations:
+          devices:
+             - driver: nvidia
+               count: all
+               capabilities: [gpu]
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./output:/app/comfyui/output
+      - node-data:/app/data
+      - gpu-locks:/gpu-locks
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      WALLET: 0x6e02b589b2820a1c
+      MODEL: SDXL1.0
+    restart: unless-stopped
+
+volumes:
+  node-data:
+  gpu-locks:

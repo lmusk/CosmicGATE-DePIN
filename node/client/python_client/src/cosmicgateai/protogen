@@ -1,0 +1,3 @@
+#!/bin/zsh
+python -m grpc_tools.protoc -I./protos --python_out=./grpc_gen/ --pyi_out=./grpc_gen/ --grpc_python_out=./grpc_gen/ ./protos/*.proto
+sed -i 's/^import \(.\+\) as/from . import \1 as/' grpc_gen/*.py
